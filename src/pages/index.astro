@@ -97,17 +97,17 @@ const speechDlaKogo = [
 const plans = [
   {
     name: "SOLO",
-    length: "60 min",
-    price: "150 zł",
-    packagePrice: "4 zajęcia / 600 zł",
+    length: "4 zajęcia po 60 min",
+    price: "600 zł",
+    packagePrice: "",
     oldPrice: "",
     detail: "Ty, pianino i pełna uwaga prowadzącego. Indywidualne tempo, program dopasowany do Ciebie i przestrzeń na własny rozwój.",
     highlight: false,
   },
   {
     name: "DUO",
-    length: "60 min",
-    price: "140 zł",
+    length: "4 zajęcia po 60 min",
+    price: "1120 zł",
     packagePrice: "4 zajęcia / 1120 zł",
     oldPrice: "",
     detail: "Nowa pasja, którą możesz dzielić z kimś bliskim. Przyjdź z drugą połówką, przyjacielem, kimś z rodziny czy znajomym.",
@@ -204,7 +204,7 @@ const faqs = [
     q: "Czy muszę od razu kupić pakiet?",
     a: "Nie. Możesz zacząć od pierwszych zajęć w cenie startowej.",
     }
-    // ,
+  // ,
   // {
   //   q: "Do kiedy trwa oferta startowa?",
   //   a: "Pierwsze zajęcia w cenie startowej są dostępne do 15 września 2026.",
@@ -772,7 +772,7 @@ const faqs = [
         <fieldset class="inquiry-field inquiry-radios">
           <legend>Claire Piano</legend>
           {plans.map((plan) => (
-          <label class="inquiry-radio"><input type="radio" name="package" value={plan.name} required />{plan.name} — {plan.length} / {plan.price}{plan.oldPrice && <s class="plan-price-old">{plan.oldPrice}</s>} lub {plan.packagePrice}</label>
+          <label class="inquiry-radio"><input type="radio" name="package" value={plan.name} required />{plan.name} — {plan.length} / {plan.price}{plan.oldPrice && <s class="plan-price-old">{plan.oldPrice}</s>}</label>
           ))}
         </fieldset>
         <fieldset class="inquiry-field inquiry-radios">
