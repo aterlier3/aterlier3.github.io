@@ -99,6 +99,7 @@ const plans = [
     name: "SOLO",
     length: "60 min",
     price: "150 zł",
+    packagePrice: "4 zajęcia / 600 zł",
     oldPrice: "",
     detail: "Ty, pianino i pełna uwaga prowadzącego. Indywidualne tempo, program dopasowany do Ciebie i przestrzeń na własny rozwój.",
     highlight: false,
@@ -107,26 +108,27 @@ const plans = [
     name: "DUO",
     length: "60 min",
     price: "140 zł",
+    packagePrice: "4 zajęcia / 1120 zł",
     oldPrice: "",
     detail: "Nowa pasja, którą możesz dzielić z kimś bliskim. Przyjdź z drugą połówką, przyjacielem, kimś z rodziny czy znajomym.",
     highlight: false,
-  },
-  {
-    name: "GRUPA",
-    length: "60 min",
-    price: "120 zł",
-    oldPrice: "",
-    detail: "Muzyka, rozwój i nowe relacje. Kameralne grupy 3–4 osób, wspólna nauka i dobra atmosfera. Grupy tworzone przy zebraniu odpowiedniej liczby osób.",
-    highlight: false,
-  },
+    }
+  // ,
+  // {
+  //   name: "GRUPA",
+  //   length: "60 min",
+  //   price: "120 zł",
+  //   oldPrice: "",
+  //   detail: "Muzyka, rozwój i nowe relacje. Kameralne grupy 3–4 osób, wspólna nauka i dobra atmosfera. Grupy tworzone przy zebraniu odpowiedniej liczby osób.",
+  //   highlight: false,
+  // },
 ];
 
 // Speech options for the inquiry modal. `name` MUST match the data-package values on the Speech buttons.
 const speechPackages = [
-  { name: "Pierwsza lekcja", length: "60 min", price: "99 zł" },
-  { name: "Kids", length: "4 zajęcia", price: "440 zł / mies." },
-  { name: "Teens", length: "4 zajęcia", price: "480 zł / mies." },
-  { name: "Adult", length: "4 zajęcia", price: "520 zł / mies." },
+  { name: "Kids", length: "4 zajęcia", price: "440 zł" },
+  { name: "Teens", length: "4 zajęcia", price: "480 zł" },
+  { name: "Adult", length: "4 zajęcia", price: "520 zł" },
 ];
 
 const practies = [
@@ -352,6 +354,39 @@ const faqs = [
 
       <div class="content-container">
         <section id="section-piano" class="content-section">
+
+          <section id="pricing" class="section section--white">
+            <h2>CLAIRE PIANO</h2>
+            <!-- <p class="section-sub">Z OKAZJI OTWARCIA CLAIRE ATELIER</p> -->
+
+            <div class="plans">
+              {plans.map((plan) => (
+                <div class={`plan ${plan.highlight ? "plan--highlight" : ""}`}>
+                  <p class="plan-length">{plan.length}</p>
+                  <h3>{plan.name}</h3>
+
+                  <p class="plan-price">
+                    {plan.price}
+                    {plan.oldPrice && (
+                      <s class="plan-price-old">{plan.oldPrice}</s>
+                    )}
+                  </p>
+
+                  <p class="plan-detail">{plan.detail}</p>
+
+                  <button
+                    type="button"
+                    class={plan.highlight ? "cta-primary" : "cta-ghost"}
+                    data-open-inquiry
+                    data-package={plan.name}
+                  >
+                    Zarezerwuj pierwsze zajęcia
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+
           <!-- <section id="pricing" class="section section--white"> -->
             <section id="practice" class="section-piano-practice section">
               <h2>CLAIRE PRACTICE</h2>
@@ -733,11 +768,11 @@ const faqs = [
       <form id="inquiry-form" class="inquiry-form">
         <button type="button" class="inquiry-close" aria-label="Zamknij" data-close-inquiry>&times;</button>
         <h3>Zarezerwuj termin</h3>
-        <p class="inquiry-sub">Wybierz pakiet i zostaw swoje dane — odezwiemy się, żeby ustalić szczegóły.</p>
+        <p class="inquiry-sub">Wybierz pakiet i zostaw swoje dane — odezwiemy się, aby ustalić termin.</p>
         <fieldset class="inquiry-field inquiry-radios">
           <legend>Claire Piano</legend>
           {plans.map((plan) => (
-            <label class="inquiry-radio"><input type="radio" name="package" value={plan.name} required />{plan.name} — {plan.length} / {plan.price}{plan.oldPrice && <s class="plan-price-old">{plan.oldPrice}</s>}</label>
+          <label class="inquiry-radio"><input type="radio" name="package" value={plan.name} required />{plan.name} — {plan.length} / {plan.price}{plan.oldPrice && <s class="plan-price-old">{plan.oldPrice}</s>} lub {plan.packagePrice}</label>
           ))}
         </fieldset>
         <fieldset class="inquiry-field inquiry-radios">
